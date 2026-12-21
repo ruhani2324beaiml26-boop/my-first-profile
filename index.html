@@ -1,1 +1,529 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnHub - Online Learning</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f7ff;
+    color: #10183f;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #081536;
+    color: white;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a16bff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a16bff;
+}
+
+.hero {
+    min-height: 430px;
+    padding: 90px 8%;
+    color: white;
+    background: linear-gradient(120deg, #071735, #251276, #7438f5);
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #b68aff;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: #e0e5ff;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #773bff, #a23dff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #713bff55;
+}
+
+.section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #69708b;
+    margin-bottom: 30px;
+}
+
+#search {
+    width: min(100%, 450px);
+    padding: 14px 18px;
+    border: 1px solid #d8d9ee;
+    border-radius: 30px;
+    font-size: 16px;
+    margin-bottom: 32px;
+    outline-color: #783bff;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    border: 1px solid #e5e4f7;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #16164a0d;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #3b27851b;
+}
+
+.course-top {
+    padding: 27px 15px;
+    font-size: 53px;
+}
+
+.orange { background: #fff0e8; }
+.blue { background: #e5efff; }
+.yellow { background: #fff5d9; }
+.purple { background: #eee7ff; }
+.green { background: #e2f9f0; }
+.pink { background: #fce8ff; }
+
+.course-info {
+    padding: 20px;
+}
+
+.course-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.course-info p {
+    color: #69708b;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+.course-info .btn {
+    margin-top: 17px;
+    padding: 11px 20px;
+    font-size: 14px;
+}
+
+.features {
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.feature {
+    padding: 20px 12px;
+}
+
+.feature-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: #69708b;
+    line-height: 1.6;
+}
+
+.quiz {
+    background: #eeeaff;
+}
+
+.quiz-box {
+    max-width: 550px;
+    margin: 25px auto 0;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #29205a12;
+}
+
+.quiz-box h3 {
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 13px;
+    border: 1px solid #dedcf0;
+    border-radius: 9px;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.answer:hover:not(:disabled) {
+    background: #eeeaff;
+    border-color: #783bff;
+}
+
+#result {
+    margin: 18px 0;
+    font-weight: bold;
+}
+
+footer {
+    background: #081536;
+    color: white;
+    padding: 35px 7%;
+    text-align: center;
+}
+
+footer h2 {
+    color: #a16bff;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #d0d7f0;
+    line-height: 1.8;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+@media (max-width: 850px) {
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 550px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .course-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎓 LearnHub</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="#quiz">Quiz</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Learn Today,<br>Lead <span>Tomorrow.</span></h1>
+        <p>
+            Explore courses, build new skills and achieve your goals
+            with LearnHub. Your learning journey starts here!
+        </p>
+        <a href="#courses" class="btn">Explore Courses →</a>
+    </div>
+</section>
+
+<section class="section" id="courses">
+    <h2>Our Popular Courses</h2>
+    <p class="subtitle">
+        Choose a course and start your learning journey.
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search courses..."
+        aria-label="Search courses"
+    >
+
+    <div class="course-grid" id="courseGrid">
+
+        <article class="course-card" data-search="html web development">
+            <div class="course-top orange">🌐</div>
+            <div class="course-info">
+                <h3>HTML & Web Development</h3>
+                <p>Learn to build modern webpages from scratch.</p>
+                <a class="btn" href="https://developer.mozilla.org/en-US/docs/Learn_web_development"
+                   target="_blank" rel="noopener noreferrer">Start Learning →</a>
+            </div>
+        </article>
+
+        <article class="course-card" data-search="css web design">
+            <div class="course-top blue">🎨</div>
+            <div class="course-info">
+                <h3>CSS & Web Design</h3>
+                <p>Design beautiful and responsive websites.</p>
+                <a class="btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+                   target="_blank" rel="noopener noreferrer">Start Learning →</a>
+            </div>
+        </article>
+
+        <article class="course-card" data-search="javascript coding">
+            <div class="course-top yellow">⚡</div>
+            <div class="course-info">
+                <h3>JavaScript</h3>
+                <p>Make your websites interactive and dynamic.</p>
+                <a class="btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+                   target="_blank" rel="noopener noreferrer">Start Learning →</a>
+            </div>
+        </article>
+
+        <article class="course-card" data-search="c programming language">
+            <div class="course-top purple">💻</div>
+            <div class="course-info">
+                <h3>C Programming</h3>
+                <p>Learn loops, functions, arrays and logic.</p>
+                <a class="btn" href="https://www.learn-c.org/"
+                   target="_blank" rel="noopener noreferrer">Start Learning →</a>
+            </div>
+        </article>
+
+        <article class="course-card" data-search="python programming">
+            <div class="course-top green">🐍</div>
+            <div class="course-info">
+                <h3>Python Programming</h3>
+                <p>Start coding with one of the most popular languages.</p>
+                <a class="btn" href="https://docs.python.org/3/tutorial/"
+                   target="_blank" rel="noopener noreferrer">Start Learning →</a>
+            </div>
+        </article>
+
+        <article class="course-card" data-search="artificial intelligence ai">
+            <div class="course-top pink">🤖</div>
+            <div class="course-info">
+                <h3>Artificial Intelligence</h3>
+                <p>Explore AI concepts and intelligent technologies.</p>
+                <a class="btn" href="https://www.ibm.com/think/topics/artificial-intelligence"
+                   target="_blank" rel="noopener noreferrer">Start Learning →</a>
+            </div>
+        </article>
+
+    </div>
+
+    <p id="noResults" hidden>No courses found. Try another search.</p>
+</section>
+
+<section class="section features" id="about">
+    <h2>Why Choose <span style="color:#783bff">LearnHub?</span></h2>
+    <p class="subtitle">Everything you need to grow your skills.</p>
+
+    <div class="feature-grid">
+        <div class="feature">
+            <div class="feature-icon">🚀</div>
+            <h3>Expert Resources</h3>
+            <p>Explore helpful learning materials.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💡</div>
+            <h3>Learn by Doing</h3>
+            <p>Build skills with practical learning.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📈</div>
+            <h3>Grow Every Day</h3>
+            <p>Keep learning and improving yourself.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <h3>Learn Your Way</h3>
+            <p>Explore topics at your own pace.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section quiz" id="quiz">
+    <h2>Test Your Knowledge</h2>
+    <p class="subtitle">Take a quick web development quiz!</p>
+
+    <div class="quiz-box">
+        <h3>Which language is used to structure a webpage?</h3>
+
+        <button class="answer" data-correct="false">A. CSS</button>
+        <button class="answer" data-correct="true">B. HTML</button>
+        <button class="answer" data-correct="false">C. Python</button>
+
+        <p id="result" aria-live="polite"></p>
+        <button class="btn" id="retry" hidden>Try Again</button>
+    </div>
+</section>
+
+<footer id="contact">
+    <h2>🎓 LearnHub</h2>
+    <p>Learn today. Lead tomorrow.</p>
+    <p>
+        <a href="#home">Home</a> |
+        <a href="#courses">Courses</a> |
+        <a href="#about">About</a> |
+        <a href="#quiz">Quiz</a>
+    </p>
+    <p>© 2026 LearnHub | College Student Project</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".course-card");
+const noResults = document.getElementById("noResults");
+
+search.addEventListener("input", function () {
+    const query = search.value.toLowerCase().trim();
+    let count = 0;
+
+    cards.forEach(function (card) {
+        const text = (
+            card.innerText + " " + card.dataset.search
+        ).toLowerCase();
+
+        const match = text.includes(query);
+        card.hidden = !match;
+
+        if (match) count++;
+    });
+
+    noResults.hidden = count !== 0;
+});
+
+const answers = document.querySelectorAll(".answer");
+const result = document.getElementById("result");
+const retry = document.getElementById("retry");
+
+answers.forEach(function (answer) {
+    answer.addEventListener("click", function () {
+        answers.forEach(function (button) {
+            button.disabled = true;
+        });
+
+        if (answer.dataset.correct === "true") {
+            result.textContent = "Correct! Excellent work! 🎉";
+            result.style.color = "green";
+        } else {
+            result.textContent = "Incorrect. The correct answer is HTML.";
+            result.style.color = "crimson";
+        }
+
+        retry.hidden = false;
+    });
+});
+
+retry.addEventListener("click", function () {
+    answers.forEach(function (button) {
+        button.disabled = false;
+    });
+
+    result.textContent = "";
+    retry.hidden = true;
+});
+</script>
+
+</body>
+</html>
+
